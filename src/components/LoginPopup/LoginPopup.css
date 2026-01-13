@@ -1,0 +1,114 @@
+.login-popup {
+  position: fixed; /* fixed ensures it stays over everything */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+
+.login-popup-container {
+  width: min(90%, 350px);
+  background-color: white;
+  color: #808080;
+  border-radius: 12px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.5s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.login-popup-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: black;
+}
+
+.login-popup-title img {
+  width: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.login-popup-title img:hover {
+  transform: rotate(90deg);
+}
+
+.login-popup-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-popup-inputs input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.login-popup-inputs input:focus {
+  border-color: tomato;
+}
+
+.login-popup-container button {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: tomato;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-popup-container button:hover {
+  background-color: #e55b3c;
+}
+
+.login-popup-condition {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.login-popup-condition input {
+  margin-top: 3px;
+}
+
+.login-popup p span {
+  color: tomato;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.login-popup p span:hover {
+  color: #c8472b;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-popup-container {
+    padding: 20px 15px;
+    width: 95%;
+  }
+
+  .login-popup-container button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

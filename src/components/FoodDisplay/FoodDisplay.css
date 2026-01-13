@@ -1,0 +1,103 @@
+/* FoodDisplay.css */
+
+.food-display {
+    margin: 60px auto 80px;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.food-display h2 {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.food-display h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b35, #ff8e53);
+    border-radius: 2px;
+}
+
+.food-display-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.food-display-loading {
+    text-align: center;
+    padding: 80px 20px;
+    color: #666;
+    font-size: 18px;
+}
+
+.no-food {
+    text-align: center;
+    padding: 60px 20px;
+    grid-column: 1 / -1;
+}
+
+.no-food p {
+    color: #666;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .food-display {
+        padding: 0 16px;
+    }
+    
+    .food-display-list {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .food-display {
+        margin: 40px auto 60px;
+    }
+    
+    .food-display h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    
+    .food-display-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .food-display-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .food-display {
+        padding: 0 12px;
+    }
+    
+    .food-display h2 {
+        font-size: 22px;
+        margin-bottom: 24px;
+    }
+    
+    .food-display-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
